@@ -1,0 +1,44 @@
+body { max-width: 860px; margin: 28px auto; padding: 0 16px; font: 15px Arial; background: #f5f7fb; color: #202c42; accent-color: #315ebd }
+h1, h2 { font-size: 24px; margin: 0 }
+strong { color: #2956ad; font-size: 17px }
+button, select, input { 
+  padding: 8px 11px; font: inherit; color: inherit; background: white; border: 1px solid #cfd7e5;  }
+button, select { cursor: pointer }
+button:hover { background: #edf2ff }
+#create, #save, #login button { color: white; background: #315ebd; border: none; padding: 10px 18px }
+#create:hover, #save:hover, #login button:hover { background: #224995 }
+header, .row, #filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+header { border-bottom: 1px solid #dce2ed; padding-bottom: 18px; margin-bottom: 32px }
+#profile, #create { margin-left: auto }
+#filters, #profile, header button { font-size: 14px; color: #475775 }
+#filters { margin: 20px 0 }
+#filters button { color: #315ebd; border: none; background: none }
+#filters button:hover { text-decoration: underline }
+
+/* Вся строка открывает форму. Состояние видно по тексту и цвету. */
+ul { list-style: none; padding: 0; overflow: hidden }
+li button { display: grid; grid-template-columns: 1fr 155px 120px 100px; align-items: center; gap: 8px;
+  width: 100%; padding: 17px; text-align: left; border: none; border-radius: 0; border-bottom: 1px solid #e6ebf2; overflow-wrap: anywhere }
+li span { color: #52617b; font-size: 14px }
+li span:first-child { font-size: 15px; color: #202c42; font-weight: bold }
+li span:last-child { padding: 5px 8px; background: #e2f5eb; color: #176345; text-align: center; font-size: 13px }
+li .repair:last-child { background: #fff0dc; color: #94500b }
+
+/* Вход и редактирование */
+#login, dialog { color: inherit; padding: 24px; background: white; border: 1px solid #dce2ed;}
+#login { max-width: 300px; margin: 15vh auto }
+#login h1 { margin-top: 20px }
+#login button { width: 100% }
+dialog { width: min(410px, 80%) }
+dialog::backdrop { background: #15254855 }
+form label { display: block; margin: 16px 0 }
+form label > * { box-sizing: border-box; width: 100%; margin-top: 6px }
+#remove { margin-right: auto; color: #ad302a }
+@media (max-width: 700px) {
+  li button { grid-template-columns: 1fr auto; padding: 14px }
+  li span:last-child { grid-column: 2; grid-row: 1 }
+  #profile { order: 3; width: 100% }
+  header button { margin-left: auto }
+  .row { gap: 6px }
+  h1 { font-size: 21px }
+}

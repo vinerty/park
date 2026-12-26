@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Парк аттракционов</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+
+<form id="login" method="post" action="/login">
+  <strong>Парк аттракционов</strong>
+  <h1>Вход</h1>
+  <label>Логин<input name="login" required autofocus></label>
+  <label>Пароль<input name="password" type="password" required></label>
+  <button>Войти</button>
+</form>
+
+<main hidden>
+  <header>
+    <strong>Парк аттракционов</strong>
+    <span id="profile"></span>
+    <button onclick="post('/logout')">Выйти</button>
+  </header>
+  <div class="row">
+    <h1>Аттракционы</h1>
+    <button id="create" onclick="edit()">Добавить</button>
+  </div>
+  <div id="filters" onchange="show()">
+    <select id="kind" aria-label="Тип аттракциона">
+      <option value="">Все типы</option>
+      <option>Семейный</option>
+      <option>Экстремальный</option>
+    </select>
+    <label>Время <input type="time" id="time"></label>
+    <label id="repair"><input type="checkbox"> Только в ремонте</label>
+    <button onclick="resetFilters()">Сбросить</button>
+  </div>
+  <ul></ul>
+</main>
+
+<!-- Одна форма для просмотра, добавления и изменения. -->
+<dialog>
+  <form id="editor" method="post" action="/save">
+    <h2></h2>
+    <input type="hidden" name="id">
+    <label>Название<input name="title" maxlength="100" required></label>
+    <label>Тип<select name="kind"><option>Семейный</option><option>Экстремальный</option></select></label>
+    <label>Открытие<input name="opens" type="time" required></label>
+    <label>Закрытие<input name="closes" type="time" required></label>
+    <label>Состояние<select name="state"><option>Работает</option><option>В ремонте</option></select></label>
+    <div class="row">
+      <button type="button" id="remove" onclick="removeRide()">Удалить</button>
+      <button type="button" onclick="this.closest('dialog').close()">Закрыть</button>
+      <button id="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+</html>
